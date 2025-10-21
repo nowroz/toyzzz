@@ -6,7 +6,13 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
-    children: [{ index: true, Component: Home }],
+    children: [
+      {
+        index: true,
+        loader: () => fetch("/toys.json"),
+        Component: Home,
+      },
+    ],
   },
 ]);
 

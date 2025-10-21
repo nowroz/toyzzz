@@ -7,6 +7,9 @@ const RootLayout = () => {
       <header>
         <Navbar></Navbar>
       </header>
+      <main>
+        <Outlet></Outlet>
+      </main>
     </>
   );
 };
