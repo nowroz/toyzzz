@@ -6,6 +6,15 @@
   themes: light --default;
 }
 
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #f72585;
+  --color-accent: #ef233c;
+  --color-secondary: #00bbf9;
+  --color-primary-content: white;
+}
+
 /* archivo font-family styles start */
 .font-archivo {
   font-family: "Archivo", sans-serif;
