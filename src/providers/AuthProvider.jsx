@@ -11,10 +11,12 @@ import { useEffect, useState } from "react";
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+      setIsLoading(false);
     });
 
     return () => unsubscribe();
@@ -38,6 +40,7 @@ const AuthProvider = ({ children }) => {
 
   const authData = {
     user,
+    isLoading,
     createUser,
     signInUser,
     updateUserProfile,

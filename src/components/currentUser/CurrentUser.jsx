@@ -2,9 +2,10 @@ import { useContext } from "react";
 import { FaUserAstronaut } from "react-icons/fa";
 import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
+import { ThreeDots } from "react-loader-spinner";
 
 const CurrentUser = () => {
-  const { user, signOutUser } = useContext(AuthContext);
+  const { user, isLoading, signOutUser } = useContext(AuthContext);
 
   const handleLogout = () => {
     signOutUser()
@@ -15,6 +16,10 @@ const CurrentUser = () => {
         console.error(error);
       });
   };
+
+  if (isLoading) {
+    return <ThreeDots width={80} height={40} color="#ef233c"></ThreeDots>;
+  }
 
   return (
     <div className="flex items-center gap-4">
