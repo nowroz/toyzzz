@@ -4,6 +4,10 @@ import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
 import AuthContext from "../contexts/AuthContext";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+
+const MySwal = withReactContent(Swal);
 
 const Register = () => {
   const { createUser, updateUserProfile, signInWithGoogle } =
@@ -21,6 +25,18 @@ const Register = () => {
     const password = form.password.value;
 
     console.log("Register:", name, email, photoURL, password);
+
+    const passwordRegEx = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
+    if (passwordRegEx.test(password) === false) {
+      MySwal.fire({
+        title: "Not Allowed",
+        icon: "warning",
+        text: "The password length must be at least 6 characters and must contain - an uppercase letter, a lowercase letter.",
+      });
+
+      return;
+    }
 
     createUser(email, password)
       .then((userCredential) => {
