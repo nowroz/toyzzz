@@ -31,7 +31,11 @@ const CurrentUser = () => {
           title={user.displayName}
         />
       ) : (
-        <FaUserAstronaut size={28} color="#403d39"></FaUserAstronaut>
+        <FaUserAstronaut
+          size={28}
+          color="#403d39"
+          title={user.displayName}
+        ></FaUserAstronaut>
       )}
       {user ? (
         <button
