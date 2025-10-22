@@ -3,6 +3,8 @@ import { FaUserAstronaut } from "react-icons/fa";
 import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { ThreeDots } from "react-loader-spinner";
+import { toast } from "react-toastify";
+import { getErrorMessage } from "../../utils/ErrorHandler";
 
 const CurrentUser = () => {
   const { user, isLoading, signOutUser } = useContext(AuthContext);
@@ -10,10 +12,10 @@ const CurrentUser = () => {
   const handleLogout = () => {
     signOutUser()
       .then(() => {
-        alert("Successfully logged out.");
+        toast.success("Successfully logged out");
       })
       .catch((error) => {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       });
   };
 
@@ -34,7 +36,7 @@ const CurrentUser = () => {
         <FaUserAstronaut
           size={28}
           color="#403d39"
-          title={user.displayName}
+          title={user?.displayName ?? ""}
         ></FaUserAstronaut>
       )}
       {user ? (
