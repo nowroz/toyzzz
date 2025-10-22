@@ -1,0 +1,83 @@
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { FcGoogle } from "react-icons/fc";
+import { Link } from "react-router";
+
+const Login = () => {
+  return (
+    <section className="container mx-auto px-4 py-20">
+      <div className="grid grid-cols-3">
+        <div className="col-span-2 flex items-center gap-4">
+          <DotLottieReact
+            className="w-[45%]"
+            src="https://lottie.host/cc76469f-d42d-46f8-ad25-708572e53c97/Pd3DFLkUlE.lottie"
+            loop
+            autoplay
+          ></DotLottieReact>
+          <div className="space-y-3">
+            <h1 className="text-7xl font-bold text-[#484848]">Login</h1>
+            <p className="text-xl text-gray-500">Get in, quick!</p>
+          </div>
+        </div>
+        <div>
+          <form className="p-6 border border-gray-200 rounded-2xl shadow-lg">
+            <fieldset className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="email" className="text-sm text-gray-500">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="Email"
+                  autoComplete="on"
+                  required
+                  className="border border-gray-300 rounded-xl px-3 py-1 placeholder:text-gray-400 focus:outline-gray-400"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="password" className="text-sm text-gray-500">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  placeholder="Password"
+                  autoComplete="off"
+                  required
+                  className="border border-gray-300 rounded-xl px-3 py-1 placeholder:text-gray-400 focus:outline-gray-400"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <button className="btn bg-[#6b88ef] rounded-xl font-bold text-white">
+                  Login
+                </button>
+                <div className="px-8 flex items-center gap-3">
+                  <div className="flex-1 border-b-1 border-gray-300"></div>
+                  <p>or</p>
+                  <div className="flex-1 border-b-1 border-gray-300"></div>
+                </div>
+                <button className="btn rounded-xl font-bold hover:bg-base-300">
+                  <FcGoogle size={16}></FcGoogle>
+                  Continue with Google
+                </button>
+              </div>
+              <p className="text-sm">
+                Don't have an account?{" "}
+                <Link
+                  className="text-[#22a9d6] hover:text-[#5bc0eb] font-bold"
+                  to="/register"
+                >
+                  Register
+                </Link>
+              </p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Login;
