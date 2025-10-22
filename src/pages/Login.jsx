@@ -1,13 +1,17 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { useContext, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import AuthContext from "../contexts/AuthContext";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 
 const Login = () => {
   const { signInUser, signInWithGoogle } = useContext(AuthContext);
   const [showingPassword, setShowingPassword] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  console.log(location);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -22,6 +26,8 @@ const Login = () => {
     signInUser(email, password)
       .then((userCredential) => {
         console.log(userCredential.user);
+        form.reset();
+        navigate(location?.state ?? "/");
       })
       .catch((error) => {
         console.error(error);
