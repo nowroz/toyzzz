@@ -10,6 +10,14 @@ const getErrorMessage = (error) => {
     case "auth/wrong-password":
     case "auth/user-not-found":
       return "Invalid email or password";
+    case "auth/popup-closed-by-user":
+      return "Sign-in popup was closed";
+    case "auth/popup-blocked":
+      return "Popup blocked. Please allow popups for this site";
+    case "auth/cancelled-popup-request":
+      return "Sign-in cancelled";
+    case "auth/account-exists-with-different-credential":
+      return "Account exists with different sign-in method";
     default:
       return error.message;
   }

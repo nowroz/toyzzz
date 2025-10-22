@@ -41,9 +41,12 @@ const Login = () => {
     signInWithGoogle()
       .then((result) => {
         console.log(result.user);
+        toast.success("Logged in successfully");
         navigate(location?.state ?? "/");
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        toast.error(getErrorMessage(error));
+      });
   };
 
   const handlePasswordVisibility = () => {

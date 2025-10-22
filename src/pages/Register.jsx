@@ -61,8 +61,12 @@ const Register = () => {
     signInWithGoogle()
       .then((result) => {
         console.log(result.user);
+        toast.success("Logged in successfully");
+        navigate("/");
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        toast.error(getErrorMessage(error));
+      });
   };
 
   const handlePasswordVisibility = () => {
