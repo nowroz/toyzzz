@@ -1,11 +1,13 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { useContext, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import AuthContext from "../contexts/AuthContext";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { getErrorMessage } from "../utils/ErrorHandler";
+import { toast } from "react-toastify";
 
 const MySwal = withReactContent(Swal);
 
@@ -13,6 +15,7 @@ const Register = () => {
   const { createUser, updateUserProfile, signInWithGoogle } =
     useContext(AuthContext);
   const [showingPassword, setShowingPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleRegister = (event) => {
     event.preventDefault();
@@ -42,11 +45,15 @@ const Register = () => {
       .then((userCredential) => {
         console.log(userCredential);
         updateUserProfile(name, photoURL)
-          .then(() => console.log("Profile updated."))
-          .catch((error) => console.error(error));
+          .then(() => {
+            toast.success("Registration complete");
+            form.reset();
+            navigate("/");
+          })
+          .catch((error) => toast.error(getErrorMessage(error)));
       })
       .catch((error) => {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       });
   };
 
