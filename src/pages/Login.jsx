@@ -5,6 +5,7 @@ import { Link } from "react-router";
 const Login = () => {
   return (
     <section className="container mx-auto px-4 py-20">
+      <title>Toyzzz | Login</title>
       <div className="grid grid-cols-3">
         <div className="col-span-2 flex items-center gap-4">
           <DotLottieReact
