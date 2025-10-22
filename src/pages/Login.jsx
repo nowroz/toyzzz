@@ -1,11 +1,13 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
 import AuthContext from "../contexts/AuthContext";
+import { LuEye, LuEyeClosed } from "react-icons/lu";
 
 const Login = () => {
   const { signInUser } = useContext(AuthContext);
+  const [showingPassword, setShowingPassword] = useState(false);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -24,6 +26,10 @@ const Login = () => {
       .catch((error) => {
         console.error(error);
       });
+  };
+
+  const handlePasswordVisibility = () => {
+    setShowingPassword(!showingPassword);
   };
 
   return (
@@ -66,15 +72,28 @@ const Login = () => {
                 <label htmlFor="password" className="text-sm text-gray-500">
                   Password
                 </label>
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  placeholder="Password"
-                  autoComplete="off"
-                  required
-                  className="border border-gray-300 rounded-xl px-3 py-1 placeholder:text-gray-400 focus:outline-gray-400"
-                />
+                <div className="relative">
+                  <input
+                    type={showingPassword ? "text" : "password"}
+                    name="password"
+                    id="password"
+                    placeholder="Password"
+                    autoComplete="off"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-3 py-1 placeholder:text-gray-400 focus:outline-gray-400"
+                  />
+                  <button
+                    onClick={handlePasswordVisibility}
+                    type="button"
+                    className="absolute top-1/2 right-3 -translate-1/2"
+                  >
+                    {showingPassword ? (
+                      <LuEye color="#6c757d"></LuEye>
+                    ) : (
+                      <LuEyeClosed color="#6c757d"></LuEyeClosed>
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="flex flex-col gap-1">
                 <button className="btn bg-[#6b88ef] rounded-xl font-bold text-white">
