@@ -5,6 +5,8 @@ import Register from "../pages/Register";
 import Login from "../pages/Login";
 import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
+import NotFound from "../pages/NotFound";
+import ToyNotFound from "../pages/ToyNotFound";
 
 const router = createBrowserRouter([
   {
@@ -32,6 +34,11 @@ const router = createBrowserRouter([
             <ToyDetails></ToyDetails>
           </PrivateRoute>
         ),
+        errorElement: <ToyNotFound></ToyNotFound>,
+      },
+      {
+        path: "*",
+        Component: NotFound,
       },
     ],
   },
