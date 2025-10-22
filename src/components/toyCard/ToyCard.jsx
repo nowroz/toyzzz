@@ -1,7 +1,8 @@
 import { FaDollarSign, FaStar } from "react-icons/fa";
+import { Link } from "react-router";
 
 const ToyCard = ({ toy }) => {
-  const { pictureURL, toyName, rating, availableQuantity, price } = toy;
+  const { toyId, pictureURL, toyName, rating, availableQuantity, price } = toy;
 
   return (
     <div className="border border-gray-100 rounded-2xl shadow p-6 flex flex-col">
@@ -20,9 +21,12 @@ const ToyCard = ({ toy }) => {
           <h4 className="text-base font-bold">{price}</h4>
         </div>
       </div>
-      <button className="btn bg-[#c86bfa] text-white self-center">
+      <Link
+        to={`toy-details/${toyId}`}
+        className="btn bg-[#c86bfa] text-white self-center"
+      >
         View More
-      </button>
+      </Link>
     </div>
   );
 };
