@@ -4,7 +4,17 @@ import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 
 const CurrentUser = () => {
-  const { user } = useContext(AuthContext);
+  const { user, signOutUser } = useContext(AuthContext);
+
+  const handleLogout = () => {
+    signOutUser()
+      .then(() => {
+        alert("Successfully logged out.");
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
 
   return (
     <div className="flex items-center gap-4">
@@ -15,7 +25,9 @@ const CurrentUser = () => {
         <FaUserAstronaut size={28} color="#403d39"></FaUserAstronaut>
       )}
       {user ? (
-        <button className="btn">Logout</button>
+        <button onClick={handleLogout} className="btn">
+          Logout
+        </button>
       ) : (
         <Link
           to="/login"
