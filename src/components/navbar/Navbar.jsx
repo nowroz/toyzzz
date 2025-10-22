@@ -5,9 +5,9 @@ import CurrentUser from "../currentUser/CurrentUser";
 
 const Navbar = () => {
   return (
-    <nav className="container mx-auto p-4 flex items-center justify-between">
+    <nav className="container mx-auto p-4 grid grid-cols-3">
       <Logo></Logo>
-      <ul className="flex items-center gap-8">
+      <ul className="justify-self-center flex items-center gap-8">
         {visibleNavPaths.map((navPath) => (
           <NavigationLink
             key={navPath.id}
@@ -16,7 +16,9 @@ const Navbar = () => {
           ></NavigationLink>
         ))}
       </ul>
-      <CurrentUser></CurrentUser>
+      <div className="justify-self-end">
+        <CurrentUser></CurrentUser>
+      </div>
     </nav>
   );
 };
