@@ -38,6 +38,7 @@ const Login = () => {
     signInWithGoogle()
       .then((result) => {
         console.log(result.user);
+        navigate(location?.state ?? "/");
       })
       .catch((error) => console.error(error));
   };
