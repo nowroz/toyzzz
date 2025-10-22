@@ -6,7 +6,8 @@ import AuthContext from "../contexts/AuthContext";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 
 const Register = () => {
-  const { createUser, updateUserProfile } = useContext(AuthContext);
+  const { createUser, updateUserProfile, signInWithGoogle } =
+    useContext(AuthContext);
   const [showingPassword, setShowingPassword] = useState(false);
 
   const handleRegister = (event) => {
@@ -31,6 +32,14 @@ const Register = () => {
       .catch((error) => {
         console.error(error);
       });
+  };
+
+  const handleGoogleSignIn = () => {
+    signInWithGoogle()
+      .then((result) => {
+        console.log(result.user);
+      })
+      .catch((error) => console.error(error));
   };
 
   const handlePasswordVisibility = () => {
@@ -138,7 +147,11 @@ const Register = () => {
                   <p>or</p>
                   <div className="flex-1 border-b-1 border-gray-300"></div>
                 </div>
-                <button className="btn rounded-xl font-bold hover:bg-base-300">
+                <button
+                  onClick={handleGoogleSignIn}
+                  type="button"
+                  className="btn rounded-xl font-bold hover:bg-base-300"
+                >
                   <FcGoogle size={16}></FcGoogle>
                   Continue with Google
                 </button>

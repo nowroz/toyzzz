@@ -25,7 +25,7 @@ const CurrentUser = () => {
     <div className="flex items-center gap-4">
       {user?.photoURL ? (
         <img
-          className="w-10 h-10"
+          className="w-10 h-10 rounded-full border border-gray-400"
           src={user.photoURL}
           alt=""
           title={user.displayName}
