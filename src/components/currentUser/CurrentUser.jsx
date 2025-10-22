@@ -18,14 +18,21 @@ const CurrentUser = () => {
 
   return (
     <div className="flex items-center gap-4">
-      {user && user.email}
       {user?.photoURL ? (
-        <img src={user.photoURL} alt="" title={user.displayName} />
+        <img
+          className="w-10 h-10"
+          src={user.photoURL}
+          alt=""
+          title={user.displayName}
+        />
       ) : (
         <FaUserAstronaut size={28} color="#403d39"></FaUserAstronaut>
       )}
       {user ? (
-        <button onClick={handleLogout} className="btn">
+        <button
+          onClick={handleLogout}
+          className="btn bg-[#fca311] text-white font-bold"
+        >
           Logout
         </button>
       ) : (

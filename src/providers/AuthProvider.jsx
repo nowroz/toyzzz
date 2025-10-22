@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import AuthContext from "../contexts/AuthContext";
 import auth from "../firebase/firebase.config";
@@ -27,11 +28,22 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
+  const updateUserProfile = (displayName, photoURL) => {
+    return updateProfile(auth.currentUser, { displayName, photoURL });
+  };
+
   const signOutUser = () => {
     return signOut(auth);
   };
 
-  const authData = { user, createUser, signInUser, signOutUser };
+  const authData = {
+    user,
+    createUser,
+    signInUser,
+    updateUserProfile,
+    signOutUser,
+  };
+
   return <AuthContext value={authData}>{children}</AuthContext>;
 };
 

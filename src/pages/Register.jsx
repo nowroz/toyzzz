@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import AuthContext from "../contexts/AuthContext";
 
 const Register = () => {
-  const { createUser } = useContext(AuthContext);
+  const { createUser, updateUserProfile } = useContext(AuthContext);
 
   const handleRegister = (event) => {
     event.preventDefault();
@@ -22,6 +22,9 @@ const Register = () => {
     createUser(email, password)
       .then((userCredential) => {
         console.log(userCredential);
+        updateUserProfile(name, photoURL)
+          .then(() => console.log("Profile updated."))
+          .catch((error) => console.error(error));
       })
       .catch((error) => {
         console.error(error);
