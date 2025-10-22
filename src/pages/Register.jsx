@@ -1,8 +1,33 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { useContext } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
+import AuthContext from "../contexts/AuthContext";
 
 const Register = () => {
+  const { createUser } = useContext(AuthContext);
+
+  const handleRegister = (event) => {
+    event.preventDefault();
+
+    const form = event.target;
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const photoURL = form.photoURL.value.trim();
+    const password = form.password.value;
+
+    console.log("Register:", name, email, photoURL, password);
+
+    createUser(email, password)
+      .then((userCredential) => {
+        console.log(userCredential);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
+
   return (
     <section className="container mx-auto px-4 py-20">
       <title>Toyzzz | Register</title>
@@ -22,7 +47,10 @@ const Register = () => {
           </div>
         </div>
         <div>
-          <form className="p-6 border border-gray-200 rounded-2xl shadow-lg">
+          <form
+            onSubmit={handleRegister}
+            className="p-6 border border-gray-200 rounded-2xl shadow-lg"
+          >
             <fieldset className="flex flex-col gap-4">
               <div className="flex flex-col gap-1">
                 <label htmlFor="name" className="text-sm text-gray-500">
