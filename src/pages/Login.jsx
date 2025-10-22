@@ -4,6 +4,8 @@ import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import AuthContext from "../contexts/AuthContext";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
+import { toast } from "react-toastify";
+import { getErrorMessage } from "../utils/ErrorHandler";
 
 const Login = () => {
   const { signInUser, signInWithGoogle } = useContext(AuthContext);
@@ -27,10 +29,11 @@ const Login = () => {
       .then((userCredential) => {
         console.log(userCredential.user);
         form.reset();
+        toast.success("Logged in successfully");
         navigate(location?.state ?? "/");
       })
       .catch((error) => {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       });
   };
 
