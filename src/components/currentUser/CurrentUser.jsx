@@ -25,20 +25,20 @@ const CurrentUser = () => {
 
   return (
     <div className="flex items-center gap-4">
-      {user?.photoURL ? (
-        <img
-          className="w-10 h-10 rounded-full border border-gray-400"
-          src={user.photoURL}
-          alt=""
-          title={user.displayName}
-        />
-      ) : (
-        <FaUserAstronaut
-          size={28}
-          color="#403d39"
-          title={user?.displayName ?? ""}
-        ></FaUserAstronaut>
-      )}
+      <div className="tooltip tooltip-bottom">
+        <div className="tooltip-content">
+          <div className="text-white text-sm">{user?.displayName ?? ""}</div>
+        </div>
+        {user?.photoURL ? (
+          <img
+            className="w-10 h-10 rounded-full border border-gray-400"
+            src={user.photoURL}
+            alt=""
+          />
+        ) : (
+          <FaUserAstronaut size={28} color="#403d39"></FaUserAstronaut>
+        )}
+      </div>
       {user ? (
         <button
           onClick={handleLogout}
