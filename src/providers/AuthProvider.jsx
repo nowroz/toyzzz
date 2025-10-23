@@ -17,6 +17,8 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  console.log(user);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -48,6 +50,7 @@ const AuthProvider = ({ children }) => {
 
   const authData = {
     user,
+    setUser,
     isLoading,
     createUser,
     signInUser,

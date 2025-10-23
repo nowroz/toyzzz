@@ -7,6 +7,7 @@ import PrivateRoute from "./PrivateRoute";
 import ToyDetails from "../pages/ToyDetails";
 import NotFound from "../pages/NotFound";
 import ToyNotFound from "../pages/ToyNotFound";
+import MyProfile from "../pages/MyProfile";
 
 const router = createBrowserRouter([
   {
@@ -17,6 +18,14 @@ const router = createBrowserRouter([
         index: true,
         loader: () => fetch("/toys.json"),
         Component: Home,
+      },
+      {
+        path: "profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
       },
       {
         path: "register",
