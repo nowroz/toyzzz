@@ -1,5 +1,5 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import AuthContext from "../contexts/AuthContext";
@@ -12,6 +12,7 @@ const Login = () => {
   const [showingPassword, setShowingPassword] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const emailRef = useRef(null);
 
   console.log(location);
 
@@ -53,6 +54,12 @@ const Login = () => {
     setShowingPassword(!showingPassword);
   };
 
+  const handleForgotPassword = () => {
+    navigate("/forgot-password", {
+      state: { email: emailRef.current.value.trim() },
+    });
+  };
+
   return (
     <section className="container mx-auto px-4 py-20">
       <title>Toyzzz | Login</title>
@@ -80,6 +87,7 @@ const Login = () => {
                   Email
                 </label>
                 <input
+                  ref={emailRef}
                   type="email"
                   name="email"
                   id="email"
@@ -116,6 +124,13 @@ const Login = () => {
                   </button>
                 </div>
               </div>
+              <button
+                onClick={handleForgotPassword}
+                type="button"
+                className="w-max text-sm cursor-pointer hover:underline"
+              >
+                Forgot password?
+              </button>
               <div className="flex flex-col gap-1">
                 <button className="btn bg-[#6b88ef] rounded-xl font-bold text-white">
                   Login

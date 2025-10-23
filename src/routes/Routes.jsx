@@ -8,6 +8,7 @@ import ToyDetails from "../pages/ToyDetails";
 import NotFound from "../pages/NotFound";
 import ToyNotFound from "../pages/ToyNotFound";
 import MyProfile from "../pages/MyProfile";
+import ForgotPassword from "../pages/ForgotPassword";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +45,10 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         errorElement: <ToyNotFound></ToyNotFound>,
+      },
+      {
+        path: "forgot-password",
+        Component: ForgotPassword,
       },
       {
         path: "*",
