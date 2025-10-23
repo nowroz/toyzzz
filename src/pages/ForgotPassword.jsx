@@ -1,12 +1,8 @@
 import { useContext } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation } from "react-router";
 import AuthContext from "../contexts/AuthContext";
-import Swal from "sweetalert2";
-import withReactContent from "sweetalert2-react-content";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "../utils/ErrorHandler";
-
-const MySwal = withReactContent(Swal);
 
 const ForgotPassword = () => {
   const location = useLocation();
