@@ -3,6 +3,7 @@ import { GiFlowerEmblem } from "react-icons/gi";
 const Blog = () => {
   return (
     <section className="container mx-auto my-20 px-4">
+      <title>Toyzzz | Blog</title>
       <h2 className="text-4xl font-bold text-[#403d39] text-center mb-8">
         Blog
       </h2>
