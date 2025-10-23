@@ -9,6 +9,7 @@ import NotFound from "../pages/NotFound";
 import ToyNotFound from "../pages/ToyNotFound";
 import MyProfile from "../pages/MyProfile";
 import ForgotPassword from "../pages/ForgotPassword";
+import Blog from "../pages/Blog";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "blog",
+        element: (
+          <PrivateRoute>
+            <Blog></Blog>
           </PrivateRoute>
         ),
       },
