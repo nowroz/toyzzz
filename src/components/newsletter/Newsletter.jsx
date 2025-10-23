@@ -31,6 +31,7 @@ const Newsletter = () => {
           id="email"
           placeholder="Email"
           autoComplete="on"
+          required
         />
         <button className="w-[30%] border border-l-0 border-[#ffa5ab] rounded-r-4xl bg-[#fb6f92] px-4 py-2 text-base font-bold text-white cursor-pointer hover:bg-[#ffa5ab] active:scale-[99%]">
           Subscribe
