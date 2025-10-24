@@ -4,7 +4,7 @@ const Blog = () => {
   return (
     <section className="container mx-auto my-20 px-4">
       <title>Toyzzz | Blog</title>
-      <h2 className="text-4xl font-bold text-[#403d39] text-center mb-8">
+      <h2 className="text-3xl sm:text-4xl font-bold text-[#403d39] text-center mb-8">
         Blog
       </h2>
       <div className="flex flex-col items-center gap-26">
@@ -15,12 +15,16 @@ const Blog = () => {
             alt=""
           />
           <div className="flex gap-2 items-center mb-2">
-            <h4 className="text-lg font-normal text-gray-500">NEW</h4>
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
+              NEW
+            </h4>
             <GiFlowerEmblem size={24} color="#c77dff"></GiFlowerEmblem>
-            <h4 className="text-lg font-normal text-gray-500">LORAINE JONES</h4>
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
+              LORAINE JONES
+            </h4>
           </div>
-          <h5 className="mb-4">18/10/25</h5>
-          <h3 className="text-3xl font-medium text-[#403d39] mb-4">
+          <h5 className="text-sm sm:text-base mb-4">18/10/25</h5>
+          <h3 className="text-2xl sm:text-3xl font-medium text-[#403d39] mb-4">
             Educational Toys for Children
           </h3>
           <p className="text-base font-normal text-gray-600 text-left">
@@ -88,14 +92,16 @@ const Blog = () => {
             alt=""
           />
           <div className="flex gap-2 items-center mb-2">
-            <h4 className="text-lg font-normal text-gray-500">NEW</h4>
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
+              NEW
+            </h4>
             <GiFlowerEmblem size={24} color="#c77dff"></GiFlowerEmblem>
-            <h4 className="text-lg font-normal text-gray-500">
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
               ELLIE RICHARDS
             </h4>
           </div>
-          <h5 className="mb-4">15/10/25</h5>
-          <h3 className="text-3xl font-medium text-[#403d39] mb-4">
+          <h5 className="text-sm sm:text-base mb-4">15/10/25</h5>
+          <h3 className="text-2xl sm:text-3xl font-medium text-[#403d39] mb-4">
             INDOOR PLAYGROUND EQUIPMENT
           </h3>
           <p className="text-base font-normal text-gray-600 text-left">
@@ -135,12 +141,16 @@ const Blog = () => {
             alt=""
           />
           <div className="flex gap-2 items-center mb-2">
-            <h4 className="text-lg font-normal text-gray-500">NEW</h4>
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
+              NEW
+            </h4>
             <GiFlowerEmblem size={24} color="#c77dff"></GiFlowerEmblem>
-            <h4 className="text-lg font-normal text-gray-500">LISA JULES</h4>
+            <h4 className="text-base sm:text-lg font-normal text-gray-500">
+              LISA JULES
+            </h4>
           </div>
-          <h5 className="mb-4">02/10/25</h5>
-          <h3 className="text-3xl font-medium text-[#403d39] mb-4">
+          <h5 className="text-sm sm:text-base mb-4">02/10/25</h5>
+          <h3 className="text-2xl sm:text-3xl font-medium text-[#403d39] mb-4">
             BABY'S FIRST TOYS
           </h3>
           <p className="text-base font-normal text-gray-600 text-left">
