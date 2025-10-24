@@ -6,7 +6,8 @@
 
 ## Description
 
-Toyzzz is a React Single Page Application backed by Firebase Authentication. The application represents an online marketplace for kid's toys. The application features but not limited to -
+Toyzzz is a React Single Page Application backed by Firebase Authentication. The application represents an online marketplace for kid's toys. The application includes features but not limited to -
+
 - Email/Password Authentication
 - Google Sign-in
 - Password Reset
@@ -22,7 +23,6 @@ Toyzzz is a React Single Page Application backed by Firebase Authentication. The
 - Route Redirection
 - Securing Secrets using ENV Variables
 - Fully Responsive for All Devices
-
 
 ## NPM Packages, Tools, Languages, and Frameworks
 
