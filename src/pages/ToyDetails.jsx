@@ -45,11 +45,17 @@ const ToyDetails = () => {
   return (
     <section className="container mx-auto px-4 py-20">
       <title>{`Toyzzz | ${toyName}`}</title>
-      <div className="flex items-start gap-8">
-        <img className="w-[40%] h-auto rounded-2xl" src={pictureURL} alt="" />
+      <div className="flex flex-col lg:flex-row items-start gap-8">
+        <img
+          className="w-full lg:w-[40%] h-auto rounded-2xl"
+          src={pictureURL}
+          alt=""
+        />
         <div>
-          <h2 className="text-5xl font-bold text-[#252422] mb-2">{toyName}</h2>
-          <h4 className="text-xl text-gray-600 mb-2">
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#252422] mb-3">
+            {toyName}
+          </h2>
+          <h4 className="text-base sm:text-xl text-gray-600 mb-2">
             Seller:{" "}
             <span className="text-[#fb5607] font-semibold">{sellerName}</span>
           </h4>
@@ -57,18 +63,22 @@ const ToyDetails = () => {
             <MdEmail></MdEmail>
             Email: {sellerEmail}
           </h4>
-          <div className="p-6 w-max rounded-2xl shadow flex items-center gap-20 mb-5">
-            <div className="flex flex-col gap-2">
+          <div className="p-6 sm:w-max rounded-2xl shadow flex flex-col sm:flex-row items-center gap-6 sm:gap-20 mb-5">
+            <div className="w-full flex sm:flex-col justify-between items-center sm:items-start gap-2">
               <FaStar size={28} color="#ffbd00"></FaStar>
-              <h3 className="text-4xl font-bold text-[#403d39]">{rating}</h3>
+              <h3 className="text-2xl sm:text-4xl font-bold text-[#403d39]">
+                {rating}
+              </h3>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="w-full flex sm:flex-col justify-between items-center sm:items-start gap-2">
               <IoPricetag size={28} color="#57cc99"></IoPricetag>
-              <h3 className="text-4xl font-bold text-[#403d39]">${price}</h3>
+              <h3 className="text-2xl sm:text-4xl font-bold text-[#403d39]">
+                ${price}
+              </h3>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="w-full flex sm:flex-col justify-between items-center sm:items-start gap-2">
               <h4 className="text-xl font-semibold text-[#00b4d8]">Qty</h4>
-              <h3 className="text-4xl font-bold text-[#403d39]">
+              <h3 className="text-2xl sm:text-4xl font-bold text-[#403d39]">
                 {availableQuantity}
               </h3>
             </div>
