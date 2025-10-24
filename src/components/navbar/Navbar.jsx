@@ -42,7 +42,7 @@ const Navbar = () => {
                 name={navPath.name}
               ></NavigationLink>
             ))}
-          <div className="mx-2 mt-4">
+          <div className="block sm:hidden mx-2 mt-4">
             <CurrentUser></CurrentUser>
           </div>
         </ul>

@@ -49,7 +49,7 @@ const CurrentUser = () => {
       ) : (
         <Link
           to="/login"
-          className="btn bg-[#ef233c] px-8 text-white text-base font-bold"
+          className="btn bg-[#ef233c] flex-1 px-8 text-white text-base font-bold"
         >
           Login
         </Link>
