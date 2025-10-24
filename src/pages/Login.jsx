@@ -63,10 +63,10 @@ const Login = () => {
   return (
     <section className="container mx-auto px-4 py-20">
       <title>Toyzzz | Login</title>
-      <div className="grid grid-cols-3">
-        <div className="col-span-2 flex items-center gap-4">
+      <div className="grid lg:grid-cols-2 xl:grid-cols-3">
+        <div className="xl:col-span-2 flex justify-center lg:justify-start items-center gap-4 mb-8">
           <DotLottieReact
-            className="w-[45%]"
+            className="hidden lg:block w-[45%]"
             src="https://lottie.host/cc76469f-d42d-46f8-ad25-708572e53c97/Pd3DFLkUlE.lottie"
             loop
             autoplay
@@ -76,7 +76,7 @@ const Login = () => {
             <p className="text-xl text-gray-500">Get in, quick!</p>
           </div>
         </div>
-        <div>
+        <div className="w-full sm:w-[70%] lg:w-full mx-auto">
           <form
             onSubmit={handleLogin}
             className="p-6 border border-gray-200 rounded-2xl shadow-lg"
