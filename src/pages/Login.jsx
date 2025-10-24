@@ -72,8 +72,12 @@ const Login = () => {
             autoplay
           ></DotLottieReact>
           <div className="space-y-3">
-            <h1 className="text-7xl font-bold text-[#484848]">Login</h1>
-            <p className="text-xl text-gray-500">Get in, quick!</p>
+            <h1 className="text-5xl sm:text-7xl font-bold text-[#484848]">
+              Login
+            </h1>
+            <p className="text-base sm:text-xl text-gray-500 text-center lg:text-left">
+              Get in, quick!
+            </p>
           </div>
         </div>
         <div className="w-full sm:w-[70%] lg:w-full mx-auto">

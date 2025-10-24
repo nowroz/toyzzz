@@ -76,22 +76,24 @@ const Register = () => {
   return (
     <section className="container mx-auto px-4 py-20">
       <title>Toyzzz | Register</title>
-      <div className="grid grid-cols-3">
-        <div className="col-span-2 flex items-center gap-4">
+      <div className="grid lg:grid-cols-2 xl:grid-cols-3">
+        <div className="xl:col-span-2 flex justify-center lg:justify-start items-center gap-4 mb-8">
           <DotLottieReact
-            className="w-[40%]"
+            className="hidden xl:block w-[40%]"
             src="https://lottie.host/9377e4ba-5cf1-409b-854f-97881f077f38/APj2rxr1Lx.lottie"
             loop
             autoplay
           ></DotLottieReact>
           <div className="space-y-3">
-            <h1 className="text-7xl font-bold text-[#484848]">Register</h1>
-            <p className="text-xl text-gray-500">
+            <h1 className="text-5xl sm:text-7xl font-bold text-[#484848]">
+              Register
+            </h1>
+            <p className="text-base sm:text-xl text-gray-500 text-center lg:text-left">
               Fill up the form and register!
             </p>
           </div>
         </div>
-        <div>
+        <div className="w-full sm:w-[70%] lg:w-full mx-auto">
           <form
             onSubmit={handleRegister}
             className="p-6 border border-gray-200 rounded-2xl shadow-lg"
