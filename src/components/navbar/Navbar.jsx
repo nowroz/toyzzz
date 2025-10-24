@@ -4,7 +4,7 @@ import Logo from "../logo/Logo";
 import CurrentUser from "../currentUser/CurrentUser";
 import { useContext } from "react";
 import AuthContext from "../../contexts/AuthContext";
-import { ThreeDots } from "react-loader-spinner";
+import { ThreeDots, Audio } from "react-loader-spinner";
 import { FaBars } from "react-icons/fa";
 
 const Navbar = () => {
@@ -56,9 +56,7 @@ const Navbar = () => {
             name={navPath.name}
           ></NavigationLink>
         ))}
-        {isLoading && (
-          <ThreeDots width={50} height={20} color="#ef233c"></ThreeDots>
-        )}
+        {isLoading && <Audio width={38} height={20} color="#ef233c"></Audio>}
         {user &&
           hiddenNavPaths.map((navPath) => (
             <NavigationLink

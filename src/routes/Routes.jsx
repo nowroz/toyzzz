@@ -16,6 +16,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    errorElement: <NotFound></NotFound>,
     children: [
       {
         index: true,
