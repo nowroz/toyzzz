@@ -28,8 +28,8 @@ const MyProfile = () => {
   return (
     <section className="container mx-auto px-4 py-20">
       <title>Toyzzz | My Profile</title>
-      <div className="flex items-start gap-10">
-        <div className="w-max min-w-54 p-6 border border-gray-100 shadow-md rounded-2xl flex flex-col items-center">
+      <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10">
+        <div className="w-max sm:min-w-54 p-6 border border-gray-100 shadow-md rounded-2xl flex flex-col items-center">
           {user?.photoURL ? (
             <img
               className="w-36 h-36 rounded-full outline-2 outline-offset-4 outline-[#d9d9d9] mb-8"
@@ -51,7 +51,7 @@ const MyProfile = () => {
 
         <form
           onSubmit={handleUpdateProfile}
-          className="w-[50%] p-6 border border-gray-200 rounded-2xl shadow-lg"
+          className="w-full sm:w-[80%] lg:w-[50%] p-6 border border-gray-200 rounded-2xl shadow-lg"
         >
           <fieldset className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
