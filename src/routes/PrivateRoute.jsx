@@ -6,7 +6,6 @@ import GlobalSpinner from "../pages/GlobalSpinner";
 const PrivateRoute = ({ children }) => {
   const { user, isLoading } = useContext(AuthContext);
   const location = useLocation();
-  console.log(location);
 
   if (isLoading) {
     return <GlobalSpinner></GlobalSpinner>;

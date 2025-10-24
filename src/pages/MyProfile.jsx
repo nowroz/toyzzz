@@ -15,8 +15,6 @@ const MyProfile = () => {
     const name = form.name.value.trim();
     const photoURL = form.photoURL.value.trim();
 
-    console.log("My Profile:", name, photoURL);
-
     updateUserProfile(name, photoURL)
       .then(() => {
         setUser({ ...user, displayName: name, photoURL });

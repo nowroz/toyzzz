@@ -12,11 +12,8 @@ const ToyDetails = () => {
   const toys = useLoaderData();
 
   const selectedToyId = parseInt(id);
-  console.log(selectedToyId);
 
   const selectedToy = toys.find((toy) => toy.toyId === selectedToyId);
-
-  console.log(selectedToy);
 
   const {
     toyName,

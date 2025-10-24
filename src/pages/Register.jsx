@@ -27,8 +27,6 @@ const Register = () => {
     const photoURL = form.photoURL.value.trim();
     const password = form.password.value;
 
-    console.log("Register:", name, email, photoURL, password);
-
     const passwordRegEx = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
 
     if (passwordRegEx.test(password) === false) {
@@ -43,7 +41,6 @@ const Register = () => {
 
     createUser(email, password)
       .then((userCredential) => {
-        console.log(userCredential);
         updateUserProfile(name, photoURL)
           .then(() => {
             toast.success("Registration complete");
@@ -60,7 +57,6 @@ const Register = () => {
   const handleGoogleSignIn = () => {
     signInWithGoogle()
       .then((result) => {
-        console.log(result.user);
         toast.success("Logged in successfully");
         navigate("/");
       })

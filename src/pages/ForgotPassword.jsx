@@ -9,14 +9,11 @@ const ForgotPassword = () => {
   const { resetPassword } = useContext(AuthContext);
 
   const { email } = location.state;
-  console.log(email);
 
   const handleResetPassword = (event) => {
     event.preventDefault();
 
     const email = event.target.email.value.trim();
-
-    console.log(email);
 
     resetPassword(email)
       .then(() => {

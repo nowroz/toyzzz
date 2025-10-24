@@ -14,8 +14,6 @@ const Login = () => {
   const navigate = useNavigate();
   const emailRef = useRef(null);
 
-  console.log(location);
-
   const handleLogin = (event) => {
     event.preventDefault();
 
@@ -24,11 +22,8 @@ const Login = () => {
     const email = form.email.value.trim();
     const password = form.password.value;
 
-    console.log("Login:", email, password);
-
     signInUser(email, password)
       .then((userCredential) => {
-        console.log(userCredential.user);
         form.reset();
         toast.success("Logged in successfully");
         navigate(location?.state ?? "/");
@@ -41,7 +36,6 @@ const Login = () => {
   const handleGoogleSignIn = () => {
     signInWithGoogle()
       .then((result) => {
-        console.log(result.user);
         toast.success("Logged in successfully");
         navigate(location?.state ?? "/");
       })
