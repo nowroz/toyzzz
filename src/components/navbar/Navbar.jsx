@@ -11,7 +11,7 @@ const Navbar = () => {
   const { user, isLoading } = useContext(AuthContext);
 
   return (
-    <nav className="container mx-auto px-4 py-6 grid grid-cols-2 sm:grid-cols-3">
+    <nav className="container mx-auto my-6 px-4 grid grid-cols-2 sm:grid-cols-3">
       <div className="block md:hidden dropdown dropdown-end sm:dropdown-start order-1 sm:order-0 z-99 justify-self-end sm:justify-self-start">
         <div
           tabIndex={0}
