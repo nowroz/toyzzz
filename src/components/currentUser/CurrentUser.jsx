@@ -31,7 +31,7 @@ const CurrentUser = () => {
         </div>
         {user?.photoURL ? (
           <img
-            className="w-10 h-10 rounded-full border border-gray-400"
+            className="w-10 h-10 rounded-full border border-gray-400 p-1"
             src={user.photoURL}
             alt=""
           />
