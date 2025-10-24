@@ -6,10 +6,10 @@ const NavigationLink = ({ path, name }) => {
       <NavLink
         className={({ isActive, isPending }) =>
           isPending
-            ? "underline decoration-[#ff0054] underline-offset-4 text-lg font-semibold text-gray-400"
+            ? "underline decoration-[#ff0054] underline-offset-4 text-lg font-semibold text-gray-400 bg-transparent active:bg-transparent"
             : isActive
-              ? "underline decoration-[#ff0054] underline-offset-4 text-lg font-bold text-[#ff0054]"
-              : "no-underline text-lg font-medium"
+              ? "underline decoration-[#ff0054] underline-offset-4 text-lg font-bold text-[#ff0054] bg-transparent active:bg-transparent"
+              : "no-underline text-lg font-medium bg-transparent active:bg-transparent"
         }
         to={path}
       >

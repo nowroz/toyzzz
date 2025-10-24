@@ -13,8 +13,11 @@ const RootLayout = () => {
         <Navbar></Navbar>
       </header>
       <main>
-        {navigation.state === "loading" && <GlobalSpinner></GlobalSpinner>}
-        <Outlet></Outlet>
+        {navigation.state === "loading" ? (
+          <GlobalSpinner></GlobalSpinner>
+        ) : (
+          <Outlet></Outlet>
+        )}
       </main>
       <footer>
         <Footer></Footer>

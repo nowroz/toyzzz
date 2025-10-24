@@ -15,7 +15,7 @@ const Slider = ({ toys }) => {
   const featuredToys = toys.filter((toy) => featuredToysId.includes(toy.toyId));
 
   return (
-    <section className="container mx-auto mb-20 px-4">
+    <section className="container mx-auto my-20 mb-20 px-4">
       <Swiper pagination={true} modules={[Pagination]} className="w-full">
         {featuredToys.map((toy) => (
           <SwiperSlide>

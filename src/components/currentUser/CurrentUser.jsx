@@ -42,7 +42,7 @@ const CurrentUser = () => {
       {user ? (
         <button
           onClick={handleLogout}
-          className="btn bg-[#fca311] text-white font-bold"
+          className="btn bg-[#fca311] flex-1 text-white font-bold"
         >
           Logout
         </button>

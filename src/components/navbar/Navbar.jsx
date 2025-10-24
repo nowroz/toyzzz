@@ -5,14 +5,50 @@ import CurrentUser from "../currentUser/CurrentUser";
 import { useContext } from "react";
 import AuthContext from "../../contexts/AuthContext";
 import { ThreeDots } from "react-loader-spinner";
+import { FaBars } from "react-icons/fa";
 
 const Navbar = () => {
   const { user, isLoading } = useContext(AuthContext);
 
   return (
-    <nav className="container mx-auto p-4 grid grid-cols-3">
+    <nav className="container mx-auto px-4 py-6 grid grid-cols-2 sm:grid-cols-3">
+      <div className="block md:hidden dropdown dropdown-end sm:dropdown-start order-1 sm:order-0 z-99 justify-self-end sm:justify-self-start">
+        <div
+          tabIndex={0}
+          role="button"
+          className="btn m-1 border-none bg-transparent hover:shadow-none"
+        >
+          <FaBars size={24}></FaBars>
+        </div>
+        <ul
+          tabIndex="-1"
+          className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+        >
+          {visibleNavPaths.map((navPath) => (
+            <NavigationLink
+              key={navPath.id}
+              path={navPath.path}
+              name={navPath.name}
+            ></NavigationLink>
+          ))}
+          {isLoading && (
+            <ThreeDots width={50} height={20} color="#ef233c"></ThreeDots>
+          )}
+          {user &&
+            hiddenNavPaths.map((navPath) => (
+              <NavigationLink
+                key={navPath.id}
+                path={navPath.path}
+                name={navPath.name}
+              ></NavigationLink>
+            ))}
+          <div className="mx-2 mt-4">
+            <CurrentUser></CurrentUser>
+          </div>
+        </ul>
+      </div>
       <Logo></Logo>
-      <ul className="justify-self-center flex items-center gap-8">
+      <ul className="justify-self-center hidden md:flex items-center gap-8">
         {visibleNavPaths.map((navPath) => (
           <NavigationLink
             key={navPath.id}
@@ -32,7 +68,7 @@ const Navbar = () => {
             ></NavigationLink>
           ))}
       </ul>
-      <div className="justify-self-end">
+      <div className="hidden sm:block justify-self-end">
         <CurrentUser></CurrentUser>
       </div>
     </nav>
