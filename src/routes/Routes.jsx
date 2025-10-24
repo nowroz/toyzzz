@@ -10,6 +10,7 @@ import ToyNotFound from "../pages/ToyNotFound";
 import MyProfile from "../pages/MyProfile";
 import ForgotPassword from "../pages/ForgotPassword";
 import Blog from "../pages/Blog";
+import GlobalSpinner from "../pages/GlobalSpinner";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
         index: true,
         loader: () => fetch("/toys.json"),
         Component: Home,
+        hydrateFallbackElement: <GlobalSpinner></GlobalSpinner>,
       },
       {
         path: "profile",
@@ -54,6 +56,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         errorElement: <ToyNotFound></ToyNotFound>,
+        hydrateFallbackElement: <GlobalSpinner></GlobalSpinner>,
       },
       {
         path: "forgot-password",
