@@ -5,7 +5,7 @@ import { TbMoodKidFilled } from "react-icons/tb";
 
 const Badges = () => {
   return (
-    <section className="container mx-auto my-40 px-4 grid grid-cols-4 gap-6">
+    <section className="container mx-auto my-40 px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-6">
       <div className="flex flex-col items-center gap-4">
         <SiHappycow size={144} color="#9381ff"></SiHappycow>
         <h3 className="text-3xl font-semibold text-[#403d39]">Cruelty Free</h3>
